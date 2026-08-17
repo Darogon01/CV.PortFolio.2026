@@ -1,0 +1,62 @@
+/* ==========================================================================
+   TOKENS DE DISEÑO
+   Variables de color, tipografía y ritmo. Tema papel y tema tinta invertida.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   TOKENS
+   -------------------------------------------------------------------------- */
+:root {
+  /* Papel electrónico: gris frío, nunca crema */
+  --paper:        #EFEFEA;
+  --paper-sunk:   #E5E5DF;
+  --paper-raised: #F7F7F3;
+  --ink:          #101215;
+  --ink-60:       #4C5158;
+  --ink-40:       #838A91;
+  --rule:         #C7C8C0;
+
+  /* Neón: sólo en interacción */
+  --volt:         #0040F0;
+  --volt-soft:    #2D6BFF;
+  --phosphor:     #00D8F0;
+  --plasma:       #6A21E8;
+
+  --glow-volt:    0 0 0 1px var(--volt), 0 0 12px rgba(0, 64, 240, .35), 0 0 34px rgba(0, 216, 240, .22);
+  --glow-plasma:  0 0 0 1px var(--plasma), 0 0 14px rgba(106, 33, 232, .32);
+
+  /* Tipografía */
+  --font-book: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+  --font-tele: ui-monospace, "SF Mono", "JetBrains Mono", "IBM Plex Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --step--1: clamp(.72rem, .69rem + .12vw, .78rem);
+  --step-0:  clamp(1rem, .96rem + .2vw, 1.09rem);
+  --step-1:  clamp(1.2rem, 1.12rem + .38vw, 1.45rem);
+  --step-2:  clamp(1.5rem, 1.34rem + .78vw, 2.05rem);
+  --step-3:  clamp(2.1rem, 1.72rem + 1.9vw, 3.6rem);
+
+  /* Ritmo */
+  --gutter: clamp(1.1rem, 4vw, 2.6rem);
+  --measure: 66ch;
+  --rail: 15rem;
+  --bezel: 2px;
+
+  --ease-eink: steps(4, end);
+  --ease-out: cubic-bezier(.2, .8, .25, 1);
+}
+
+[data-theme="dark"] {
+  --paper:        #0D0F12;
+  --paper-sunk:   #07080A;
+  --paper-raised: #16191E;
+  --ink:          #E7E7E0;
+  --ink-60:       #A3A9B0;
+  --ink-40:       #6E757D;
+  --rule:         #2C3138;
+  --volt:         #4D8BFF;
+  --volt-soft:    #7FAEFF;
+  --phosphor:     #35EEFF;
+  --plasma:       #A97BFF;
+  --glow-volt:    0 0 0 1px var(--volt), 0 0 16px rgba(77, 139, 255, .5), 0 0 44px rgba(53, 238, 255, .28);
+  --glow-plasma:  0 0 0 1px var(--plasma), 0 0 18px rgba(169, 123, 255, .42);
+}

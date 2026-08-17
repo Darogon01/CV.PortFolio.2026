@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David Román González — QA Software Engineer Analyst</title>
+<meta name="description" content="Portfolio de David Román González, QA Software Engineer Analyst y QA Automation Engineer en Madrid. Selenium, Cypress, Playwright, SQL, Bash e IA aplicada al testing.">
+<meta name="author" content="David Román González">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EFEFEA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0F12" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="profile">
+<meta property="og:title" content="David Román González — QA Software Engineer Analyst">
+<meta property="og:description" content="QA manual y automatizado: Selenium, Cypress, Playwright, SQL, Bash e IA aplicada al testing.">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+<!-- Cascada CSS. El orden de estos enlaces es el orden de la cascada:
+     tokens -> base -> estructura -> componentes -> movimiento.
+     print.css se descarga aparte y solo se aplica al imprimir. -->
+<link rel="stylesheet" href="assets/css/01-tokens.css">
+<link rel="stylesheet" href="assets/css/02-base.css">
+<link rel="stylesheet" href="assets/css/03-layout.css">
+<link rel="stylesheet" href="assets/css/04-components.css">
+<link rel="stylesheet" href="assets/css/05-motion.css">
+<link rel="stylesheet" href="assets/css/print.css" media="print">
+
+<!-- Arranque en línea: marca que hay JS y restaura tema e idioma antes del
+     primer pintado, para que no parpadee ni el contenido ni el color. -->
+<script>
+  (function (root) {
+    root.classList.add('js');
+    try {
+      var theme = localStorage.getItem('drg-theme');
+      if (!theme) {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'paper';
+      }
+      root.setAttribute('data-theme', theme);
+      var lang = localStorage.getItem('drg-lang');
+      if (lang === 'es' || lang === 'en') root.lang = lang;
+    } catch (e) {}
+  })(document.documentElement);
+</script>
+
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</head>
+
+
+<body>
+<a class="skip-link" href="#main" data-i18n="ui.skip">Saltar al contenido</a>
+
+<!-- Firma visual: destello de refresco de tinta electrónica -->
+<div class="eink-refresh" id="einkRefresh" aria-hidden="true"></div>
+
+<div class="reading-bar" aria-hidden="true">
+  <span class="reading-bar__fill" id="readingBarFill"></span>
+</div>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <a class="masthead__brand" href="#cover">
+      <span class="masthead__sigil">DRG</span>
+      <span class="masthead__tag" data-i18n="brand.tag">QA Engineer · Madrid</span>
+    </a>
+
+    <nav class="masthead__nav" aria-label="Índice de capítulos" data-i18n-attr="aria-label:ui.navLabel">
+      <ul class="masthead__list">
+        <li><a class="nav-link" href="#perfil"><span class="nav-link__num">01</span><span data-i18n="nav.profile">Perfil</span></a></li>
+        <li><a class="nav-link" href="#competencias"><span class="nav-link__num">02</span><span data-i18n="nav.stack">Competencias</span></a></li>
+        <li><a class="nav-link" href="#ia"><span class="nav-link__num">03</span><span data-i18n="nav.ai">IA en QA</span></a></li>
+        <li><a class="nav-link" href="#proyectos"><span class="nav-link__num">04</span><span data-i18n="nav.projects">Proyectos</span></a></li>
+        <li><a class="nav-link" href="#experiencia"><span class="nav-link__num">05</span><span data-i18n="nav.experience">Experiencia</span></a></li>
+        <li><a class="nav-link" href="#formacion"><span class="nav-link__num">06</span><span data-i18n="nav.education">Formación</span></a></li>
+        <li><a class="nav-link" href="#contacto"><span class="nav-link__num">07</span><span data-i18n="nav.contact">Contacto</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="masthead__controls">
+      <button class="key" type="button" id="langToggle" aria-label="Cambiar idioma a inglés" data-i18n-attr="aria-label:ui.langAria">
+        <span class="key__label" id="langCurrent">ES</span>
+        <span class="key__label key__label--muted" id="langOther">/ EN</span>
+      </button>
+      <button class="key" type="button" id="themeToggle" aria-pressed="false" aria-label="Invertir tinta" data-i18n-attr="aria-label:ui.themeAria">
+        <span aria-hidden="true" id="themeGlyph">◐</span>
+        <span class="key__label key__label--muted" id="themeLabel" data-i18n="ui.themePaper">Papel</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="page" id="main">
+
+  <!-- ====================================================================
+       PORTADA
+       ==================================================================== -->
+  <section class="chapter cover" id="cover" aria-labelledby="coverName">
+    <div class="chapter__body">
+      <p class="cover__status">
+        <span class="cover__pulse" aria-hidden="true"></span>
+        <span data-i18n="cover.status">Abierto a nuevas oportunidades</span>
+      </p>
+
+      <h1 class="cover__name" id="coverName">
+        <span class="cover__name-line">David Román</span>
+        <span class="cover__name-line cover__name-line--second">González</span>
+      </h1>
+
+      <p class="cover__role">
+        <span data-i18n="cover.role1">QA Software Engineer Analyst</span>
+        <span class="cover__role-sep" aria-hidden="true">/</span>
+        <span data-i18n="cover.role2">QA Automation Engineer</span>
+      </p>
+
+      <p class="cover__lead" data-i18n="cover.lead">
+        Cuatro años rompiendo software a propósito para que no se rompa en producción. Automatizo pruebas funcionales con <strong>Selenium</strong>, <strong>Cypress</strong> y <strong>Playwright</strong>, valido datos con <strong>SQL</strong>, orquesto regresiones nocturnas sobre <strong>Linux RHEL</strong> y aplico <strong>IA</strong> para acelerar el diseño de casos y el triaje de fallos.
+      </p>
+
+      <div class="cover__actions">
+        <a class="btn btn--primary" href="#proyectos">
+          <span class="btn__key" aria-hidden="true">◈</span>
+          <span data-i18n="cover.ctaProjects">Ver proyectos</span>
+        </a>
+        <a class="btn" href="#contacto">
+          <span class="btn__key" aria-hidden="true">✉</span>
+          <span data-i18n="cover.ctaContact">Hablemos</span>
+        </a>
+        <button class="btn" type="button" id="printBtn">
+          <span class="btn__key" aria-hidden="true">⎙</span>
+          <span data-i18n="cover.ctaPrint">Descargar CV</span>
+        </button>
+      </div>
+
+      <p class="locator" aria-hidden="true">
+        <span data-i18n="cover.locator">Pos.</span>
+        <span id="locatorPos">1</span>
+        <span class="locator__track"><span class="locator__ink" id="locatorInk"></span></span>
+        <span id="locatorPct">0%</span>
+      </p>
+    </div>
+
+    <aside class="chapter__margin margin-note" aria-label="Datos rápidos" data-i18n-attr="aria-label:ui.factsLabel">
+      <span class="margin-note__row">
+        <span class="margin-note__label" data-i18n="facts.locationLabel">Ubicación</span>
+        <span class="margin-note__value" data-i18n="facts.locationValue">Madrid, España</span>
+      </span>
+      <span class="margin-note__row">
+        <span class="margin-note__label" data-i18n="facts.expLabel">Experiencia QA</span>
+        <span class="margin-note__value" data-i18n="facts.expValue">4 años (manual + automatización)</span>
+      </span>
+      <span class="margin-note__row">
+        <span class="margin-note__label" data-i18n="facts.stackLabel">Stack principal</span>
+        <span class="margin-note__value">Python · TypeScript · SQL · Bash</span>
+      </span>
+      <span class="margin-note__row">
+        <span class="margin-note__label" data-i18n="facts.modeLabel">Modalidad</span>
+        <span class="margin-note__value" data-i18n="facts.modeValue">Presencial · Híbrido · Remoto</span>
+      </span>
+      <span class="margin-note__row">
+        <span class="margin-note__label" data-i18n="facts.langLabel">Idiomas</span>
+        <span class="margin-note__value" data-i18n="facts.langValue">Español nativo · Inglés técnico</span>
+      </span>
+    </aside>
+  </section>
+
+  <!-- ====================================================================
+       01 · PERFIL
+       ==================================================================== -->
+  <section class="chapter reveal" id="perfil" aria-labelledby="perfilTitle">
+    <div class="chapter__body">
+      <header class="chapter__head">
+        <p class="chapter__eyebrow"><span class="chapter__eyebrow-num">01</span><span data-i18n="ch.profile">Perfil</span></p>
+        <h2 class="chapter__title" id="perfilTitle" data-i18n="profile.title">Dos carreras, un mismo oficio: que nada falle en directo</h2>
+      </header>
+
+      <div class="prose">
+        <p class="prose__dropcap" data-i18n="profile.p1">Soy QA Engineer con 4 años de experiencia en testing manual y automatizado de aplicaciones web, mobile y sistemas core, siempre en entornos ágiles (Scrum). Trabajo la automatización funcional con <strong>Selenium (Python)</strong>, <strong>Cypress</strong> y <strong>Playwright (TypeScript)</strong> aplicando el patrón <strong>Page Object Model</strong>, con suites configuradas mediante XML y scripting en <strong>Bash</strong> sobre máquinas virtuales <strong>Linux Red Hat</strong>.</p>
+        <p data-i18n="profile.p2">Diseño planes y casos de prueba a partir de los criterios de aceptación, valido la integridad de los datos con <strong>consultas SQL</strong> y gestiono el ciclo de vida del defecto en <strong>Jira/Xray</strong>, con documentación reproducible y seguimiento hasta la validación de la corrección.</p>
+        <p data-i18n="profile.p3">Antes de esto pasé 20 años en el sector audiovisual dirigiendo equipos técnicos en eventos en directo, donde un fallo no admite ni un reintento ni un rollback. De ahí vienen mi lectura rápida de incidencias bajo presión, la comunicación clara con perfiles muy distintos y la obsesión por verificar antes de que empiece la señal.</p>
+      </div>
+    </div>
+
+    <aside class="chapter__margin margin-note" aria-label="Método de trabajo" data-i18n-attr="aria-label:ui.methodLabel">
+      <span class="margin-note__row">
+        <span class="margin-note__label" data-i18n="profile.mLabel1">Enfoque</span>
+        <span class="margin-note__value" data-i18n="profile.mValue1">Prevenir antes que reportar. Riesgos detectados en refinamiento, no en release.</span>
+      </span>
+      <span class="margin-note__row">
+        <span class="margin-note__label" data-i18n="profile.mLabel2">Marco</span>
+        <span class="margin-note__value">Scrum · Kanban · SDLC · STLC</span>
+      </span>
+    </aside>
+  </section>
+
+  <!-- ====================================================================
+       02 · COMPETENCIAS
+       ==================================================================== -->
+  <section class="chapter reveal" id="competencias" aria-labelledby="competenciasTitle">
+    <div class="chapter__body">
+      <header class="chapter__head">
+        <p class="chapter__eyebrow"><span class="chapter__eyebrow-num">02</span><span data-i18n="ch.stack">Competencias técnicas</span></p>
+        <h2 class="chapter__title" id="competenciasTitle" data-i18n="stack.title">Las herramientas que uso a diario</h2>
+        <p class="chapter__lead" data-i18n="stack.lead">Del navegador a la base de datos, pasando por la terminal. En negrita, aquello donde soy más fuerte.</p>
+      </header>
+
+      <div class="stack">
+        <article class="stack__group">
+          <h3 class="stack__title"><span class="stack__title-idx">A</span><span data-i18n="stack.g1">Automatización</span></h3>
+          <ul class="stack__list">
+            <li class="chip chip--core">Selenium WebDriver (Python)</li>
+            <li class="chip chip--core">Playwright (TypeScript)</li>
+            <li class="chip chip--core">Cypress (JavaScript)</li>
+            <li class="chip">Page Object Model</li>
+            <li class="chip" data-i18n="stack.chipXml">Suites XML</li>
+            <li class="chip" data-i18n="stack.chipNightly">Nightly regression runs</li>
+          </ul>
+        </article>
+
+        <article class="stack__group">
+          <h3 class="stack__title"><span class="stack__title-idx">B</span><span data-i18n="stack.g2">Lenguajes y scripting</span></h3>
+          <ul class="stack__list">
+            <li class="chip chip--core">Python</li>
+            <li class="chip chip--core">TypeScript</li>
+            <li class="chip">JavaScript</li>
+            <li class="chip chip--core">SQL</li>
+            <li class="chip">Bash</li>
+            <li class="chip">HTML</li>
+            <li class="chip">CSS</li>
+          </ul>
+        </article>
+
+        <article class="stack__group">
+          <h3 class="stack__title"><span class="stack__title-idx">C</span><span data-i18n="stack.g3">Tipos de prueba</span></h3>
+          <ul class="stack__list">
+            <li class="chip" data-i18n="stack.chipFunc">Funcional web y mobile</li>
+            <li class="chip" data-i18n="stack.chipReg">Regresión</li>
+            <li class="chip" data-i18n="stack.chipInt">Integración</li>
+            <li class="chip" data-i18n="stack.chipSmoke">Smoke</li>
+            <li class="chip" data-i18n="stack.chipExp">Exploratoria</li>
+            <li class="chip" data-i18n="stack.chipUx">Usabilidad UX/UI</li>
+            <li class="chip" data-i18n="stack.chipCross">Cross-browser y cross-device</li>
+          </ul>
+        </article>
+
+        <article class="stack__group">
+          <h3 class="stack__title"><span class="stack__title-idx">D</span><span data-i18n="stack.g4">Herramientas y plataformas</span></h3>
+          <ul class="stack__list">
+            <li class="chip chip--core">Jira</li>
+            <li class="chip chip--core">Xray</li>
+            <li class="chip">Tricentis</li>
+            <li class="chip">TestFlight (iOS)</li>
+            <li class="chip">APK (Android)</li>
+            <li class="chip" data-i18n="stack.chipEnvs">Entornos dev · staging · QA · prod</li>
+          </ul>
+        </article>
+
+        <article class="stack__group">
+          <h3 class="stack__title"><span class="stack__title-idx">E</span><span data-i18n="stack.g5">Sistemas y datos</span></h3>
+          <ul class="stack__list">
+            <li class="chip chip--core">Linux Red Hat (RHEL)</li>
+            <li class="chip" data-i18n="stack.chipVm">Máquinas virtuales</li>
+            <li class="chip" data-i18n="stack.chipCli">Línea de comandos</li>
+            <li class="chip" data-i18n="stack.chipSqlVal">Validación de datos en SQL</li>
+          </ul>
+        </article>
+
+        <article class="stack__group">
+          <h3 class="stack__title"><span class="stack__title-idx">F</span><span data-i18n="stack.g6">Metodologías</span></h3>
+          <ul class="stack__list">
+            <li class="chip chip--core">Agile / Scrum</li>
+            <li class="chip">Kanban</li>
+            <li class="chip">SDLC</li>
+            <li class="chip">STLC</li>
+            <li class="chip" data-i18n="stack.chipBug">Ciclo de vida del defecto</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       03 · IA APLICADA A QA
+       ==================================================================== -->
+  <section class="chapter ai reveal" id="ia" aria-labelledby="iaTitle">
+    <div class="chapter__body">
+      <header class="chapter__head">
+        <p class="chapter__eyebrow"><span class="chapter__eyebrow-num">03</span><span data-i18n="ch.ai">IA aplicada al testing</span></p>
+        <h2 class="chapter__title" id="iaTitle" data-i18n="ai.title">La IA no sustituye el criterio de QA: le quita el trabajo repetitivo</h2>
+        <p class="chapter__lead" data-i18n="ai.lead">Uso modelos de lenguaje como una herramienta más del stack, con el mismo criterio con el que reviso cualquier resultado: todo lo que genera se verifica antes de entrar en la suite.</p>
+      </header>
+
+      <div class="ai__panel">
+        <div class="ai__grid">
+          <article class="ai-use">
+            <p class="ai-use__tag" data-i18n="ai.tag1">Diseño de casos</p>
+            <h3 class="ai-use__title" data-i18n="ai.title1">De criterios de aceptación a casos de prueba</h3>
+            <p class="ai-use__text" data-i18n="ai.text1">Genero borradores de casos a partir de la historia de usuario y sus criterios, y los refino a mano añadiendo los caminos negativos y los límites que el modelo no ve.</p>
+          </article>
+
+          <article class="ai-use">
+            <p class="ai-use__tag" data-i18n="ai.tag2">Triaje de fallos</p>
+            <h3 class="ai-use__title" data-i18n="ai.title2">Separar el defecto real del test inestable</h3>
+            <p class="ai-use__text" data-i18n="ai.text2">Analizo trazas y logs de las ejecuciones nocturnas para agrupar fallos por causa raíz y distinguir la regresión auténtica del flaky, antes del reporte diario al equipo.</p>
+          </article>
+
+          <article class="ai-use">
+            <p class="ai-use__tag" data-i18n="ai.tag3">Mantenimiento</p>
+            <h3 class="ai-use__title" data-i18n="ai.title3">Selectores y Page Objects más resistentes</h3>
+            <p class="ai-use__text" data-i18n="ai.text3">Reviso el DOM con apoyo de IA para proponer selectores más estables y refactorizar Page Objects, reduciendo el mantenimiento de la suite cuando cambia el front.</p>
+          </article>
+
+          <article class="ai-use">
+            <p class="ai-use__tag" data-i18n="ai.tag4">Datos de prueba</p>
+            <h3 class="ai-use__title" data-i18n="ai.title4">Juegos de datos sintéticos y coherentes</h3>
+            <p class="ai-use__text" data-i18n="ai.text4">Construyo conjuntos de datos que respetan las reglas de negocio para cubrir casos límite, y los valido con consultas SQL directas sobre la base de datos.</p>
+          </article>
+        </div>
+
+        <p class="ai__disclaimer" data-i18n="ai.disclaimer">// Regla propia: ningún artefacto generado por IA entra en la suite sin revisión humana, ejecución verde reproducible y trazabilidad en Jira.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       04 · PROYECTOS
+       Cada tarjeta es una plantilla lista para rellenar.
+       Para editar: cambia el texto en español aquí y su equivalente inglés
+       en el objeto I18N (misma clave data-i18n) al final del documento.
+       Para añadir otro proyecto: duplica un bloque <article class="project">
+       y usa claves nuevas (p5.title, p5.text...).
+       ==================================================================== -->
+  <section class="chapter reveal" id="proyectos" aria-labelledby="proyectosTitle">
+    <div class="chapter__body">
+      <header class="chapter__head">
+        <p class="chapter__eyebrow"><span class="chapter__eyebrow-num">04</span><span data-i18n="ch.projects">Proyectos</span></p>
+        <h2 class="chapter__title" id="proyectosTitle" data-i18n="projects.title">Trabajo propio</h2>
+        <p class="chapter__lead" data-i18n="projects.lead">Cuatro huecos preparados para tus repositorios: framework de automatización, suite de API, utilidades de datos y lo que quieras enseñar.</p>
+      </header>
+
+      <div class="projects__grid">
+
+        <article class="project">
+          <header class="project__header">
+            <p class="project__index">P/01</p>
+            <p class="project__badge" data-i18n="projects.badge">Por completar</p>
+          </header>
+          <h3 class="project__title" data-i18n="p1.title">Framework de automatización E2E</h3>
+          <p class="project__text" data-i18n="p1.text">Describe aquí el framework: qué aplicación cubre, cómo estructuraste los Page Objects, cómo parametrizas entornos y datos, y qué porcentaje de la regresión automatizaste.</p>
+          <ul class="project__stack">
+            <li class="chip">Playwright</li>
+            <li class="chip">TypeScript</li>
+            <li class="chip">POM</li>
+          </ul>
+          <p class="project__links">
+            <a class="project-link" href="#" aria-disabled="true" data-i18n="projects.repo">Repositorio →</a>
+            <a class="project-link" href="#" aria-disabled="true" data-i18n="projects.demo">Ver informe →</a>
+          </p>
+        </article>
+
+        <article class="project">
+          <header class="project__header">
+            <p class="project__index">P/02</p>
+            <p class="project__badge" data-i18n="projects.badge">Por completar</p>
+          </header>
+          <h3 class="project__title" data-i18n="p2.title">Suite de pruebas de API</h3>
+          <p class="project__text" data-i18n="p2.text">Cuenta qué endpoints validas, cómo compruebas contratos y códigos de respuesta, y cómo integraste la ejecución en el pipeline o en la regresión nocturna.</p>
+          <ul class="project__stack">
+            <li class="chip">Python</li>
+            <li class="chip">SQL</li>
+            <li class="chip">CI</li>
+          </ul>
+          <p class="project__links">
+            <a class="project-link" href="#" aria-disabled="true" data-i18n="projects.repo">Repositorio →</a>
+            <a class="project-link" href="#" aria-disabled="true" data-i18n="projects.demo">Ver informe →</a>
+          </p>
+        </article>
+
+        <article class="project">
+          <header class="project__header">
+            <p class="project__index">P/03</p>
+            <p class="project__badge" data-i18n="projects.badge">Por completar</p>
+          </header>
+          <h3 class="project__title" data-i18n="p3.title">Utilidades de datos y entorno en Bash</h3>
+          <p class="project__text" data-i18n="p3.text">Explica los scripts que automatizan despliegue, carga de datos y arranque de ejecuciones sobre máquinas virtuales Linux, y el tiempo de preparación que ahorran.</p>
+          <ul class="project__stack">
+            <li class="chip">Bash</li>
+            <li class="chip">Linux RHEL</li>
+            <li class="chip">SQL</li>
+          </ul>
+          <p class="project__links">
+            <a class="project-link" href="#" aria-disabled="true" data-i18n="projects.repo">Repositorio →</a>
+            <a class="project-link" href="#" aria-disabled="true" data-i18n="projects.demo">Ver informe →</a>
+          </p>
+        </article>
+
+        <article class="project">
+          <header class="project__header">
+            <p class="project__index">P/04</p>
+            <p class="project__badge" data-i18n="projects.badge">Por completar</p>
+          </header>
+          <h3 class="project__title" data-i18n="p4.title">Asistente de IA para triaje de resultados</h3>
+          <p class="project__text" data-i18n="p4.text">Detalla cómo procesas los informes de la ejecución nocturna con un modelo de lenguaje para agrupar fallos por causa, marcar tests inestables y redactar el resumen diario.</p>
+          <ul class="project__stack">
+            <li class="chip">Python</li>
+            <li class="chip">LLM API</li>
+            <li class="chip">Jira</li>
+          </ul>
+          <p class="project__links">
+            <a class="project-link" href="#" aria-disabled="true" data-i18n="projects.repo">Repositorio →</a>
+            <a class="project-link" href="#" aria-disabled="true" data-i18n="projects.demo">Ver informe →</a>
+          </p>
+        </article>
+
+      </div>
+
+      <p class="projects__hint" data-i18n="projects.hint">// Para publicar un proyecto: sustituye el título y el texto, cambia los chips por tu stack real, pon la URL en los enlaces y borra tanto el atributo aria-disabled como la etiqueta «Por completar».</p>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       05 · EXPERIENCIA
+       ==================================================================== -->
+  <section class="chapter reveal" id="experiencia" aria-labelledby="experienciaTitle">
+    <div class="chapter__body">
+      <header class="chapter__head">
+        <p class="chapter__eyebrow"><span class="chapter__eyebrow-num">05</span><span data-i18n="ch.experience">Experiencia</span></p>
+        <h2 class="chapter__title" id="experienciaTitle" data-i18n="exp.title">Trayectoria profesional</h2>
+        <p class="chapter__lead" data-i18n="exp.lead">Primero los años en calidad de software. Debajo, la etapa audiovisual que explica cómo trabajo bajo presión.</p>
+      </header>
+
+      <ol class="timeline">
+
+        <li class="role role--current">
+          <span class="role__marker" aria-hidden="true"></span>
+          <p class="role__meta">
+            <span class="role__dates"><span data-i18n="exp.r1.from">Febrero 2026</span> — <span data-i18n="exp.present">Actualidad</span></span>
+            <span>Madrid, ES</span>
+            <span class="role__mode" data-i18n="exp.fulltime">Jornada completa</span>
+          </p>
+          <h3 class="role__title">
+            <span data-i18n="exp.r1.role">QA Software Engineer Analyst</span> ·
+            <span class="role__org">Lynx Tech</span>
+          </h3>
+          <ul class="role__list">
+            <li class="role__item" data-i18n="exp.r1.b1">Automatizo pruebas funcionales de front-end con <strong>Selenium WebDriver y Python</strong> y con <strong>Cypress</strong>, aplicando Page Object Model para que los scripts sean mantenibles y escalables.</li>
+            <li class="role__item" data-i18n="exp.r1.b2">Desarrollo y mantengo tests sobre los <strong>sistemas core</strong>, con suites parametrizadas mediante ficheros <strong>XML</strong> que seleccionan casos, datos de prueba y entorno.</li>
+            <li class="role__item" data-i18n="exp.r1.b3">Automatizo despliegue, preparación de datos y ejecución con scripts en <strong>Bash</strong> sobre máquinas virtuales <strong>Linux Red Hat (RHEL)</strong>.</li>
+            <li class="role__item" data-i18n="exp.r1.b4">Valido la integridad de los datos y la lógica de negocio con <strong>consultas SQL</strong> directas contra la base de datos.</li>
+            <li class="role__item" data-i18n="exp.r1.b5">Sigo la regresión con <strong>ejecuciones nocturnas programadas</strong>: analizo resultados, hago triaje de fallos y reporto a diario, separando defectos reales de tests inestables.</li>
+            <li class="role__item" data-i18n="exp.r1.b6">Diseño la estrategia de prueba desde los criterios de aceptación y gestiono el ciclo de vida del defecto en <strong>Jira</strong>, con documentación reproducible y validación de la corrección.</li>
+            <li class="role__item" data-i18n="exp.r1.b7">Colaboro con desarrollo, producto y UX/UI dentro del marco ágil para anticipar riesgos a lo largo de todo el ciclo.</li>
+          </ul>
+        </li>
+
+        <li class="role">
+          <span class="role__marker" aria-hidden="true"></span>
+          <p class="role__meta">
+            <span class="role__dates"><span data-i18n="exp.r2.from">Junio 2022</span> — <span data-i18n="exp.r2.to">Marzo 2026</span></span>
+            <span>Madrid, ES</span>
+            <span class="role__mode" data-i18n="exp.remote">En remoto</span>
+          </p>
+          <h3 class="role__title">
+            <span data-i18n="exp.r2.role">Software QA Analyst &amp; Junior Automation Engineer</span> ·
+            <span class="role__org">Userlytics</span>
+            <span class="role__client" data-i18n="exp.r2.client">(producto SaaS)</span>
+          </h3>
+          <ul class="role__list">
+            <li class="role__item" data-i18n="exp.r2.b1">Diseñé y ejecuté estrategias de prueba integrales basadas en los criterios de aceptación, alineadas con los objetivos de negocio y las funcionalidades clave del producto.</li>
+            <li class="role__item" data-i18n="exp.r2.b2">Pruebas funcionales manuales en <strong>web y mobile</strong>, validando flujos críticos en distintos entornos, navegadores y dispositivos.</li>
+            <li class="role__item" data-i18n="exp.r2.b3">Instalación y validación de versiones en <strong>Android (APK)</strong> e <strong>iOS (TestFlight)</strong>, asegurando estabilidad y compatibilidad entre versiones.</li>
+            <li class="role__item" data-i18n="exp.r2.b4">Automatización end-to-end con <strong>Playwright y TypeScript</strong> aplicando Page Object Model.</li>
+            <li class="role__item" data-i18n="exp.r2.b5">Planes de prueba estructurados en <strong>Xray</strong> y <strong>Tricentis</strong>: precondiciones, datos, pasos reproducibles y resultados esperados.</li>
+            <li class="role__item" data-i18n="exp.r2.b6">Gestión de bugs en <strong>Jira</strong> con seguimiento activo en cada fase, incluidas regresiones y validaciones posteriores.</li>
+            <li class="role__item" data-i18n="exp.r2.b7">Participación en la definición de producto junto a <strong>UX/UI</strong>, aportando visión crítica desde QA para prevenir errores de usabilidad.</li>
+            <li class="role__item" data-i18n="exp.r2.b8">Impulso de la cultura de calidad del equipo: mejora continua, acciones correctivas y preventivas, y aprendizaje compartido.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="reveal-more">
+        <span class="reveal-more__caption" data-i18n="exp.legacyCaption">20 años previos en el sector audiovisual: dirección de equipos técnicos en eventos institucionales y retransmisiones en directo, sin margen para el error.</span>
+        <button class="btn" type="button" id="legacyToggle" aria-expanded="false" aria-controls="legacyTimeline">
+          <span class="btn__key" aria-hidden="true">⌄</span>
+          <span id="legacyToggleLabel" data-i18n="exp.legacyShow">Ver etapa audiovisual</span>
+        </button>
+      </div>
+
+      <ol class="timeline timeline--legacy" id="legacyTimeline" hidden>
+        <li class="role">
+          <span class="role__marker" aria-hidden="true"></span>
+          <p class="role__meta">
+            <span class="role__dates"><span data-i18n="exp.r3.from">Octubre 2021</span> — <span data-i18n="exp.r3.to">Julio 2022</span></span>
+            <span>Madrid, ES</span>
+          </p>
+          <h3 class="role__title">
+            <span data-i18n="exp.r3.role">Técnico Superior de Sonido</span> ·
+            <span class="role__org">Patrimonio Nacional</span>
+          </h3>
+          <ul class="role__list">
+            <li class="role__item" data-i18n="exp.r3.b1">Operación de equipos audiovisuales y distribución de audio y vídeo para prensa en actos institucionales, garantizando la calidad técnica de la transmisión en tiempo real.</li>
+            <li class="role__item" data-i18n="exp.r3.b2">Supervisión de la instalación y el mantenimiento de los sistemas, con verificación previa en actos de alto nivel.</li>
+          </ul>
+          <p class="role__highlight"><span class="role__highlight-label" data-i18n="exp.highlights">Destacados</span> — <span data-i18n="exp.r3.h">cumbres de Estado, tomas de posesión y entregas de medallas.</span></p>
+        </li>
+
+        <li class="role">
+          <span class="role__marker" aria-hidden="true"></span>
+          <p class="role__meta">
+            <span class="role__dates"><span data-i18n="exp.r4.from">Enero 2016</span> — <span data-i18n="exp.r4.to">Febrero 2020</span></span>
+            <span>Madrid, ES</span>
+          </p>
+          <h3 class="role__title">
+            <span data-i18n="exp.r4.role">Jefe Técnico Audiovisual</span> ·
+            <span class="role__org">Siadde Soluciones S.A.</span>
+            <span class="role__client" data-i18n="exp.r4.client">(cliente: Consejo General del Poder Judicial)</span>
+          </h3>
+          <ul class="role__list">
+            <li class="role__item" data-i18n="exp.r4.b1">Supervisión de equipos técnicos y humanos para asegurar los envíos de señal SDI y las grabaciones durante actos oficiales.</li>
+            <li class="role__item" data-i18n="exp.r4.b2">Planificación técnica de eventos con distribución de señal a nivel nacional e internacional y replanteo de instalaciones según necesidades del cliente.</li>
+          </ul>
+          <p class="role__highlight"><span class="role__highlight-label" data-i18n="exp.highlights">Destacados</span> — <span data-i18n="exp.r4.h">juicio del «procés», Apertura del Año Judicial y entrega de despachos.</span></p>
+        </li>
+
+        <li class="role">
+          <span class="role__marker" aria-hidden="true"></span>
+          <p class="role__meta">
+            <span class="role__dates"><span data-i18n="exp.r5.from">Enero 2012</span> — <span data-i18n="exp.r5.to">Febrero 2020</span></span>
+            <span>Madrid, ES</span>
+          </p>
+          <h3 class="role__title">
+            <span data-i18n="exp.r5.role">Jefe Técnico Audiovisual</span> ·
+            <span class="role__org">Siadde Soluciones S.A.</span>
+            <span class="role__client" data-i18n="exp.r5.client">(cliente: Presidencia del Gobierno)</span>
+          </h3>
+          <ul class="role__list">
+            <li class="role__item" data-i18n="exp.r5.b1">Coordinación del equipo técnico que operaba los sistemas audiovisuales en actos institucionales, con planificación y gestión de plazos.</li>
+            <li class="role__item" data-i18n="exp.r5.b2">Mejora de los sistemas audiovisuales de Presidencia del Gobierno, optimizando recursos y equipos para garantizar la máxima calidad.</li>
+          </ul>
+          <p class="role__highlight"><span class="role__highlight-label" data-i18n="exp.highlights">Destacados</span> — <span data-i18n="exp.r5.h">ruedas de prensa del Consejo de Ministros, cumbres bilaterales y traducción simultánea.</span></p>
+        </li>
+
+        <li class="role">
+          <span class="role__marker" aria-hidden="true"></span>
+          <p class="role__meta">
+            <span class="role__dates"><span data-i18n="exp.r6.from">Octubre 2005</span> — <span data-i18n="exp.r6.to">Septiembre 2014</span></span>
+            <span>Madrid, ES</span>
+          </p>
+          <h3 class="role__title">
+            <span data-i18n="exp.r6.role">Técnico de Sonido</span> ·
+            <span class="role__org">PRISA TV · DTS · Sogecable</span>
+          </h3>
+          <ul class="role__list">
+            <li class="role__item" data-i18n="exp.r6.b1">Sonido en directo para CANAL+ y Cuatro (fútbol, tenis, golf, hípica) con mesas Studer y Yamaha 02R.</li>
+            <li class="role__item" data-i18n="exp.r6.b2">Coordinación de las operaciones técnicas en tiempo real durante retransmisiones en vivo, junto al resto de departamentos.</li>
+          </ul>
+          <p class="role__highlight"><span class="role__highlight-label" data-i18n="exp.highlights">Destacados</span> — <span data-i18n="exp.r6.h">Mundial de Japón 2006, Globos de Oro y Oscars 2007, Las Mañanas de Cuatro.</span></p>
+        </li>
+
+        <li class="role">
+          <span class="role__marker" aria-hidden="true"></span>
+          <p class="role__meta">
+            <span class="role__dates"><span data-i18n="exp.r7.from">Junio 2002</span> — <span data-i18n="exp.r7.to">Diciembre 2004</span></span>
+            <span>Madrid, ES</span>
+          </p>
+          <h3 class="role__title">
+            <span data-i18n="exp.r7.role">Instalador Audiovisual y Mantenimiento</span> ·
+            <span class="role__org">Geinco General de Comunicaciones</span>
+          </h3>
+          <ul class="role__list">
+            <li class="role__item" data-i18n="exp.r7.b1">Montaje y mantenimiento de sistemas de alta gama: pantallas táctiles AMX y Crestron, videoproyección, megafonía, videoconferencia y traducción simultánea.</li>
+            <li class="role__item" data-i18n="exp.r7.b2">Control y operación de los equipos durante reuniones en Altadis, Ministerio de Asuntos Exteriores y Terra Networks.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       06 · FORMACIÓN
+       ==================================================================== -->
+  <section class="chapter reveal" id="formacion" aria-labelledby="formacionTitle">
+    <div class="chapter__body">
+      <header class="chapter__head">
+        <p class="chapter__eyebrow"><span class="chapter__eyebrow-num">06</span><span data-i18n="ch.education">Formación</span></p>
+        <h2 class="chapter__title" id="formacionTitle" data-i18n="edu.title">Dónde aprendí a construir y a romper</h2>
+      </header>
+
+      <div class="education">
+        <article class="course">
+          <p class="course__dates"><span data-i18n="edu.c1.from">Abril 2021</span> — <span data-i18n="edu.c1.to">Agosto 2021</span></p>
+          <h3 class="course__title" data-i18n="edu.c1.title">Bootcamp Full Stack Developer &amp; QA</h3>
+          <p class="course__school">The Bridge</p>
+          <p class="course__text" data-i18n="edu.c1.text">Desarrollo web con JavaScript y fundamentos de calidad de software: la base sobre la que construí el salto al sector tecnológico.</p>
+        </article>
+
+        <article class="course">
+          <p class="course__dates">2003 — 2004</p>
+          <h3 class="course__title" data-i18n="edu.c2.title">Técnico Superior en Sonido</h3>
+          <p class="course__school">CEV, Escuela Superior de Imagen y Sonido</p>
+          <p class="course__text" data-i18n="edu.c2.text">Formación técnica en sistemas de audio profesional que sostuvo dos décadas de trabajo en entornos críticos y en directo.</p>
+        </article>
+      </div>
+    </div>
+
+    <aside class="chapter__margin margin-note" aria-label="Fuera del trabajo" data-i18n-attr="aria-label:ui.interestsLabel">
+      <span class="margin-note__row">
+        <span class="margin-note__label" data-i18n="edu.iLabel">Intereses</span>
+        <span class="margin-note__value" data-i18n="edu.iValue">Fotografía y diseño gráfico · Resolución de problemas y pensamiento crítico · Terrarios tropicales y naturaleza</span>
+      </span>
+    </aside>
+  </section>
+
+  <!-- ====================================================================
+       07 · CONTACTO
+       ==================================================================== -->
+  <section class="chapter reveal" id="contacto" aria-labelledby="contactoTitle">
+    <div class="chapter__body">
+      <header class="chapter__head">
+        <p class="chapter__eyebrow"><span class="chapter__eyebrow-num">07</span><span data-i18n="ch.contact">Contacto</span></p>
+        <h2 class="chapter__title" id="contactoTitle" data-i18n="contact.title">Hablemos de calidad</h2>
+      </header>
+
+      <div class="contact__panel">
+        <p class="contact__lead" data-i18n="contact.lead">Si buscas a alguien que automatice la regresión, ordene el caos de un backlog de bugs o levante la práctica de QA de tu equipo, escríbeme. Respondo a todos los mensajes.</p>
+
+        <div class="contact__channels">
+          <a class="channel" href="mailto:dromang5@gmail.com">
+            <span>
+              <span class="channel__label" data-i18n="contact.emailLabel">Correo</span>
+              <span class="channel__value">dromang5@gmail.com</span>
+            </span>
+            <span class="channel__arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="channel" href="https://www.linkedin.com/in/david-rom%C3%A1n-gonz%C3%A1lez" target="_blank" rel="noopener noreferrer">
+            <span>
+              <span class="channel__label">LinkedIn</span>
+              <span class="channel__value">/in/david-román-gonzález</span>
+            </span>
+            <span class="channel__arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="contact__actions">
+          <a class="btn btn--primary" href="mailto:dromang5@gmail.com?subject=Oportunidad%20QA">
+            <span class="btn__key" aria-hidden="true">✉</span>
+            <span data-i18n="contact.ctaMail">Escribir un correo</span>
+          </a>
+          <button class="btn" type="button" id="copyEmailBtn">
+            <span class="btn__key" aria-hidden="true">⧉</span>
+            <span data-i18n="contact.ctaCopy">Copiar correo</span>
+          </button>
+        </div>
+
+        <p class="contact__feedback" id="copyFeedback" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="colophon">
+  <div class="colophon__inner">
+    <p class="colophon__note" data-i18n="footer.note">Diseñado y construido con HTML, CSS y JavaScript nativo. Sin frameworks, sin dependencias, sin rastreadores.</p>
+    <p>
+      <span>© <span id="year">2026</span> David Román González</span>
+      <span aria-hidden="true"> · </span>
+      <a class="colophon__link" href="#cover" data-i18n="footer.top">Volver al principio ↑</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>

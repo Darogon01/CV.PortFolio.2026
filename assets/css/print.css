@@ -1,0 +1,18 @@
+/* ==========================================================================
+   IMPRESIÓN
+   Hoja aparte, cargada con media="print". Convierte la web en CV imprimible.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   IMPRESIÓN
+   -------------------------------------------------------------------------- */
+@media print {
+  .masthead, .reading-bar, .eink-refresh, .cover__actions, .contact__actions,
+  .locator, .reveal-more, .projects__hint { display: none !important; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  body::before { display: none; }
+  .chapter { break-inside: avoid; padding-block: 1.2rem; }
+  .role, .project, .course { break-inside: avoid; }
+  .timeline--legacy[hidden] { display: grid !important; }
+  .js .reveal { opacity: 1 !important; transform: none !important; }
+}

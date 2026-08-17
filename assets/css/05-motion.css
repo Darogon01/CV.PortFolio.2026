@@ -1,0 +1,49 @@
+/* ==========================================================================
+   MOVIMIENTO
+   Refresco de tinta electrónica, revelado al scroll y movimiento reducido.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   REFRESCO E-INK (elemento firma)
+   -------------------------------------------------------------------------- */
+.eink-refresh {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+  opacity: 0;
+  background: #fff;
+  mix-blend-mode: difference;
+}
+.eink-refresh--firing { animation: eink-flash 260ms var(--ease-eink) 1; }
+
+@keyframes eink-flash {
+  0%   { opacity: 0; }
+  18%  { opacity: 1; }
+  46%  { opacity: .08; }
+  64%  { opacity: .82; }
+  100% { opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   REVELADO AL SCROLL (repaint tipo e-ink)
+   -------------------------------------------------------------------------- */
+.js .reveal { opacity: 0; transform: translateY(14px); }
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  transition: opacity .5s var(--ease-out), transform .5s var(--ease-out);
+}
+
+/* --------------------------------------------------------------------------
+   MOVIMIENTO REDUCIDO
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+}
